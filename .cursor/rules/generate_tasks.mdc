@@ -1,0 +1,142 @@
+---
+description: PRD'den görev listesi (Task List) oluşturma kuralı - Task-Directed Development metodolojisinin ikinci adımı
+alwaysApply: false
+---
+
+# Görev Listesi Oluşturma Kuralı
+
+Bu kural, PRD'den detaylı ve yürütülebilir görev listesi oluşturma sürecini yönetir.
+
+## Kullanım Senaryosu
+
+PRD tamamlandıktan sonra, kullanıcı "görev listesi oluştur" veya benzer bir talep yaptığında bu kural devreye girer.
+
+## Görev Listesi Oluşturma Süreci
+
+### 1. PRD'yi Analiz Et
+
+Önce `docs/PRD.md` (veya ilgili PRD dosyasını) oku ve analiz et:
+
+- Tüm kullanıcı hikayelerini listele
+- Teknik gereksinimleri belirle
+- Bağımlılıkları tespit et
+- Öncelik sırasını belirle
+
+### 2. Görev Kategorileri
+
+Görevleri şu kategorilere ayır:
+
+#### A. Proje Kurulumu
+
+- Proje yapısının oluşturulması
+- Bağımlılıkların kurulması
+- Temel konfigürasyon dosyaları
+- Geliştirme ortamının hazırlanması
+
+#### B. Backend Geliştirme
+
+- Veritabanı şemasının oluşturulması
+- API endpoint'lerinin geliştirilmesi
+- İş mantığı (business logic) implementasyonu
+- Kimlik doğrulama ve yetkilendirme
+
+#### C. Frontend Geliştirme
+
+- UI bileşenlerinin oluşturulması
+- State yönetimi
+- Routing yapılandırması
+- Form validasyonları
+
+#### D. Entegrasyon
+
+- Frontend-Backend entegrasyonu
+- Harici servis entegrasyonları
+- Test yazımı
+
+#### E. Polish & Deployment
+
+- Hata düzeltmeleri
+- Performans optimizasyonu
+- Dokümantasyon
+- Deployment hazırlığı
+
+### 3. Görev Formatı
+
+Her görev şu formatta olmalıdır:
+
+```markdown
+- [ ] **Görev ID**: Görev Başlığı
+  - **Kategori**: [Backend/Frontend/Setup/Integration/Polish]
+  - **Öncelik**: [Yüksek/Orta/Düşük]
+  - **Bağımlılıklar**: [Görev ID'leri veya "Yok"]
+  - **Açıklama**: Detaylı açıklama
+  - **Kabul Kriterleri**:
+    - Kriter 1
+    - Kriter 2
+  - **Tahmini Süre**: [Saat cinsinden]
+```
+
+### 4. Görev Listesi Dosyası
+
+Görev listesini `docs/TASKS.md` dosyasına kaydet. Dosya şu yapıda olmalıdır:
+
+```markdown
+# Görev Listesi - [Proje Adı]
+
+## Genel Bakış
+
+- Toplam Görev Sayısı: X
+- Tahmini Toplam Süre: Y saat
+
+## Görevler
+
+### 1. Proje Kurulumu
+
+[Görevler buraya]
+
+### 2. Backend Geliştirme
+
+[Görevler buraya]
+
+...
+```
+
+### 5. Görev Bağımlılıkları
+
+- Görevler arası bağımlılıkları net bir şekilde belirt
+- Önce tamamlanması gereken görevleri önceliklendir
+- Paralel çalışılabilecek görevleri işaretle
+
+### 6. Doğrulama
+
+Görev listesini oluşturduktan sonra:
+
+- Tüm PRD gereksinimlerinin görevlere dönüştürüldüğünü kontrol et
+- Her görevin ölçülebilir ve net olduğunu doğrula
+- Bağımlılıkların doğru belirlendiğini kontrol et
+- Görevlerin mantıklı bir sırada olduğunu doğrula
+
+## Örnek Görev
+
+```markdown
+- [ ] **TASK-001**: Veritabanı şemasını oluştur
+  - **Kategori**: Backend
+  - **Öncelik**: Yüksek
+  - **Bağımlılıklar**: TASK-000 (Proje kurulumu)
+  - **Açıklama**:
+    - Users tablosu: id, email, password_hash, created_at
+    - Notes tablosu: id, user_id, title, content, created_at, updated_at
+    - Migration dosyalarını oluştur
+  - **Kabul Kriterleri**:
+    - Tüm tablolar oluşturuldu
+    - Foreign key ilişkileri kuruldu
+    - Migration dosyaları test edildi
+  - **Tahmini Süre**: 2 saat
+```
+
+## Önemli Notlar
+
+- Görevler çok küçük veya çok büyük olmamalı (ideal: 1-4 saat)
+- Her görev tek bir şeyi yapmalı (Single Responsibility)
+- Görevler, bir sonraki adım olan `process_tasks.mdc` kuralı ile işlenecektir
+- Görev listesi, proje ilerledikçe güncellenebilir

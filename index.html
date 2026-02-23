@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Pen - Modern web-based digital drawing application">
+    <title>E-Pen Drawing Application</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>E-Pen</h1>
+            <p class="subtitle">Digital Drawing Application</p>
+        </header>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <!-- Drawing Tools -->
+            <div class="toolbar-section">
+                <h3 class="section-title">Tools</h3>
+                <div class="tool-buttons">
+                    <button class="tool-btn active" data-tool="brush" title="Brush">
+                        <span>🖌️</span>
+                        <span>Brush</span>
+                    </button>
+                    <button class="tool-btn" data-tool="pencil" title="Pencil">
+                        <span>✏️</span>
+                        <span>Pencil</span>
+                    </button>
+                    <button class="tool-btn" data-tool="marker" title="Marker">
+                        <span>🖍️</span>
+                        <span>Marker</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Color Selection -->
+            <div class="toolbar-section">
+                <h3 class="section-title">Color</h3>
+                <div class="color-section">
+                    <input type="color" id="colorPicker" class="color-picker" value="#000000">
+                    <div class="preset-colors">
+                        <button class="preset-color" data-color="#000000" style="background-color: #000000;" title="Black"></button>
+                        <button class="preset-color" data-color="#FFFFFF" style="background-color: #FFFFFF;" title="White"></button>
+                        <button class="preset-color" data-color="#FF0000" style="background-color: #FF0000;" title="Red"></button>
+                        <button class="preset-color" data-color="#00FF00" style="background-color: #00FF00;" title="Green"></button>
+                        <button class="preset-color" data-color="#0000FF" style="background-color: #0000FF;" title="Blue"></button>
+                        <button class="preset-color" data-color="#FFFF00" style="background-color: #FFFF00;" title="Yellow"></button>
+                        <button class="preset-color" data-color="#FFA500" style="background-color: #FFA500;" title="Orange"></button>
+                        <button class="preset-color" data-color="#800080" style="background-color: #800080;" title="Purple"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brush Size -->
+            <div class="toolbar-section">
+                <h3 class="section-title">Brush Size</h3>
+                <div class="brush-size-section">
+                    <input type="range" id="brushSize" class="brush-slider" min="1" max="50" value="5">
+                    <span class="brush-size-value" id="brushSizeValue">5px</span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="toolbar-section">
+                <h3 class="section-title">Actions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" id="undoBtn" title="Undo">
+                        <span>↶</span>
+                        <span>Undo</span>
+                    </button>
+                    <button class="action-btn" id="clearBtn" title="Clear Canvas">
+                        <span>🗑️</span>
+                        <span>Clear</span>
+                    </button>
+                    <button class="action-btn primary" id="exportBtn" title="Export as PNG">
+                        <span>💾</span>
+                        <span>Export</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="canvas-container">
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Built with HTML5 Canvas & Vanilla JavaScript | Task-Directed Development</p>
+        </footer>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

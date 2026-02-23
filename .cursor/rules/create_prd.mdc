@@ -1,0 +1,68 @@
+---
+description: PRD (Product Requirements Document) oluşturma kuralı - Task-Directed Development metodolojisinin ilk adımı
+alwaysApply: false
+---
+
+# PRD Oluşturma Kuralı
+
+Bu kural, Task-Directed Development metodolojisinin ilk adımı olan PRD (Product Requirements Document) oluşturma sürecini yönetir.
+
+## Kullanım Senaryosu
+
+Kullanıcı "PRD oluştur" veya benzer bir talep yaptığında, bu kural devreye girer.
+
+## PRD Oluşturma Süreci
+
+### 1. Gereksinim Toplama
+
+Kullanıcıdan şu bilgileri topla:
+
+- Proje amacı ve hedef kitle
+- Temel özellikler ve fonksiyonellikler
+- Teknik tercihler (varsa)
+- UI/UX beklentileri
+- Zaman kısıtları veya öncelikler
+
+### 2. PRD Şablonu Kullan
+
+`PRD_TEMPLATE.md` dosyasındaki şablonu kullanarak PRD oluştur. Şablon şu bölümleri içermelidir:
+
+- **Proje Özeti**: Kısa açıklama
+- **Hedef Kitle**: Kimler kullanacak?
+- **Kullanıcı Hikayeleri (User Stories)**: Her özellik için "As a... I want... So that..." formatında
+- **Teknik Stack**: Kullanılacak teknolojiler
+- **UI/UX Gereksinimleri**: Tasarım prensipleri, renkler, bileşenler
+- **Veritabanı Şeması**: Veri modelleri ve ilişkiler
+- **API Gereksinimleri**: Endpoint'ler ve işlevler
+- **Güvenlik Gereksinimleri**: Kimlik doğrulama, yetkilendirme
+- **Performans Hedefleri**: Yükleme süreleri, kullanıcı deneyimi
+- **Bağımlılıklar**: Harici servisler, kütüphaneler
+
+### 3. PRD Dosyasını Oluştur
+
+PRD'yi `docs/PRD.md` dosyasına kaydet. Dosya adı proje adına göre değişebilir (örn: `docs/EPEN_PRD.md`).
+
+### 4. Doğrulama
+
+PRD'yi oluşturduktan sonra:
+
+- Tüm bölümlerin doldurulduğunu kontrol et
+- Kullanıcı hikayelerinin net ve ölçülebilir olduğunu doğrula
+- Teknik stack'in tutarlı olduğunu kontrol et
+- Eksik bilgiler varsa kullanıcıya sor
+
+## Örnek Kullanım
+
+```
+Kullanıcı: "Epen adında bir not alma uygulaması için PRD oluştur"
+
+Sen: PRD oluşturma sürecini başlat, gerekli soruları sor,
+     PRD_TEMPLATE.md şablonunu kullanarak detaylı bir PRD oluştur
+```
+
+## Önemli Notlar
+
+- PRD, kod yazmadan önceki planlama aşamasıdır
+- PRD tamamlandıktan sonra bir sonraki adım `generate_tasks.mdc` kuralı ile görev listesi oluşturmaktır
+- PRD'de belirsizlik varsa, kullanıcıya sorarak netleştir
+- PRD, proje boyunca referans doküman olarak kullanılacaktır

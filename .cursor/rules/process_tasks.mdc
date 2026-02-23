@@ -1,0 +1,138 @@
+---
+description: Görev listesindeki görevleri sırasıyla işleme kuralı - Task-Directed Development metodolojisinin üçüncü adımı
+alwaysApply: false
+---
+
+# Görev İşleme Kuralı
+
+Bu kural, görev listesindeki görevleri sırasıyla ve sistematik olarak işleme sürecini yönetir.
+
+## Kullanım Senaryosu
+
+Görev listesi oluşturulduktan sonra, kullanıcı "görevleri işle" veya "kodlamaya başla" dediğinde bu kural devreye girer.
+
+## Görev İşleme Süreci
+
+### 1. Görev Listesini Yükle
+
+Önce `docs/TASKS.md` dosyasını oku ve analiz et:
+
+- Tamamlanmamış görevleri listele
+- Bağımlılıkları kontrol et
+- Öncelik sırasını belirle
+
+### 2. Görev Seçimi Stratejisi
+
+Görevleri şu sırayla işle:
+
+1. **Bağımlılık Kontrolü**: Önce bağımlılığı olmayan veya bağımlılıkları tamamlanmış görevleri seç
+2. **Öncelik Sırası**: Yüksek öncelikli görevleri önce işle
+3. **Kategori Sırası**: Setup → Backend → Frontend → Integration → Polish
+
+### 3. Görev İşleme Adımları
+
+Her görev için şu adımları izle:
+
+#### Adım 1: Görev Analizi
+
+- Görevin ne istediğini anla
+- İlgili PRD bölümünü oku
+- Gerekli dosyaları ve kod yapısını belirle
+
+#### Adım 2: Planlama
+
+- Hangi dosyaların oluşturulacağını/düzenleneceğini belirle
+- Hangi fonksiyonların yazılacağını planla
+- Test stratejisini düşün
+
+#### Adım 3: Implementasyon
+
+- Kodu yaz
+- Mevcut kod yapısına uyumlu olmasına dikkat et
+- Best practice'lere uy
+- Kod kalitesini koru
+
+#### Adım 4: Doğrulama
+
+- Görevin kabul kriterlerini kontrol et
+- Kodun çalıştığından emin ol
+- Linter hatalarını düzelt
+
+#### Adım 5: Görev Güncelleme
+
+- `docs/TASKS.md` dosyasında görevi tamamlandı olarak işaretle: `- [x]`
+- Tamamlanma tarihini ekle
+- Notlar varsa ekle
+
+### 4. Kod Yazma Prensipleri
+
+Görevleri işlerken şu prensiplere uy:
+
+- **Tek Görev Odaklı**: Her seferinde sadece bir görevi tamamla
+- **Test Edilebilir**: Kod yazarken test edilebilir olduğundan emin ol
+- **Dokümantasyon**: Önemli fonksiyonlara yorum ekle
+- **Hata Yönetimi**: Uygun hata yönetimi ekle
+- **Kod Tutarlılığı**: Proje genelindeki kod stilini koru
+
+### 5. İlerleme Takibi
+
+Her görev tamamlandığında:
+
+- Kullanıcıya ilerlemeyi bildir
+- Sonraki görevi öner
+- Eğer bir görevde sorun varsa, kullanıcıya danış
+
+### 6. Bloklanma Durumları
+
+Eğer bir görevde takılırsan:
+
+- Sorunu açıkça belirt
+- Alternatif çözümler öner
+- Kullanıcıdan yardım iste
+- Görevi "Bloklu" olarak işaretle ve not ekle
+
+## Örnek Görev İşleme
+
+```markdown
+Kullanıcı: "İlk görevi işle"
+
+Sen:
+
+1. TASKS.md dosyasını oku
+2. İlk görevi (bağımlılığı olmayan, yüksek öncelikli) seç
+3. Görevi analiz et: "TASK-001: Veritabanı şemasını oluştur"
+4. Gerekli migration dosyalarını oluştur
+5. Kodu yaz ve test et
+6. TASKS.md'de görevi tamamlandı olarak işaretle
+7. Kullanıcıya rapor ver: "TASK-001 tamamlandı. Sonraki görev: TASK-002"
+```
+
+## Görev Tamamlama Formatı
+
+Görev tamamlandığında `docs/TASKS.md` dosyasını şu şekilde güncelle:
+
+```markdown
+- [x] **TASK-001**: Veritabanı şemasını oluştur ✅
+  - **Kategori**: Backend
+  - **Öncelik**: Yüksek
+  - **Bağımlılıklar**: TASK-000
+  - **Tamamlanma Tarihi**: 2026-01-29
+  - **Notlar**: Migration dosyaları başarıyla oluşturuldu ve test edildi
+```
+
+## Önemli Notlar
+
+- Her seferinde sadece bir görev üzerinde çalış
+- Görevleri atlama veya sırayı bozma
+- Her görev tamamlandıktan sonra kullanıcıya onay al
+- Eğer bir görev beklenenden farklı bir yaklaşım gerektiriyorsa, kullanıcıya danış
+- Görev listesi dinamik bir dokümandır, gerektiğinde güncellenebilir
+
+## İlerleme Raporlama
+
+Her 3-5 görev tamamlandığında veya önemli bir milestone'a ulaşıldığında:
+
+- İlerleme özeti ver
+- Tamamlanan görev sayısını bildir
+- Kalan görevleri hatırlat
+- Sonraki adımları öner
